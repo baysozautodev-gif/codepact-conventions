@@ -156,3 +156,5 @@ test("error findings exit 1, and malformed JSON or missing files exit 2", () => 
 		rmSync(dir, { recursive: true, force: true })
 	}
 })
+
+test("--init sorts generated ranges by enum name", () => { const dir = mkdtempSync(join(tmpdir(), "cp-sort-")); const prev = process.cwd(); try { const c = join(dir, "contracts"); mkdirSync(c); writeFileSync(join(c, "e.rs"), "#[contracterror]\npub enum ZetaError { A = 1 }\n#[contracterror]\npub enum AlphaError { A = 1 }\n"); process.chdir(dir); const r = runCli(["--init", c, "--json"]); assert.equal(r.status, 0); assert.deepEqual(JSON.parse(r.stdout).enums, ["AlphaError", "ZetaError"]); } finally { process.chdir(prev); rmSync(dir, { recursive: true, force: true }); } });

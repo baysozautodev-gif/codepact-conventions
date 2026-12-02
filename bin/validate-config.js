@@ -88,7 +88,8 @@ function init(directory, json) {
 		}
 	}
 
-	if (names.length === 0) {
+	names.sort();
+  if (names.length === 0) {
 		return fail('No #[contracterror] enums found under "' + directory + '".')
 	}
 
